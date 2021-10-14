@@ -99,6 +99,19 @@ const vimeo = {
     }
     const hashParam = hash ? { h: hash } : {};
 
+    // Get the source URL or ID
+    let source = player.media.getAttribute('src');
+    let hash = ''
+    // Get from <div> if needed
+    if (is.empty(source)) {
+      source = player.media.getAttribute(player.config.attributes.embed.id);
+      // hash can also be set as attribute on the <div>
+      hash = player.media.getAttribute(player.config.attributes.embed.hash);
+    } else {
+      hash = parseHash(source)
+    }
+    const hashParam = (!!hash) ? {h: hash} : {}
+
     // If the owner has a pro or premium account then we can hide controls etc
     if (premium) {
       Object.assign(frameParams, {
