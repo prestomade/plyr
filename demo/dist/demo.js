@@ -7109,9 +7109,9 @@ typeof navigator === "object" && (function (Sentry, Shr) {
         } // Always trigger events on the plyr / media element (not a fullscreen container) and let them bubble up
 
 
-        const target = this.target === this.player.media ? this.target : this.player.elements.container; // Trigger an event
+        const target = this.target === this.player.media ? this.target : this.player.elements.container.getRootNode(); // Trigger an event
 
-        triggerEvent.call(this.player.getRootNode(), target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
+        triggerEvent.call(this.player, target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
       });
 
       _defineProperty$1(this, "toggleFallback", (toggle = false) => {
@@ -7204,8 +7204,9 @@ typeof navigator === "object" && (function (Sentry, Shr) {
       _defineProperty$1(this, "enter", () => {
         if (!this.enabled) {
           return;
-        } // iOS native fullscreen doesn't need the request step
+        }
 
+        console.log('enter', this.target); // iOS native fullscreen doesn't need the request step
 
         if (browser.isIos && this.player.config.fullscreen.iosNative) {
           if (this.player.isVimeo) {
