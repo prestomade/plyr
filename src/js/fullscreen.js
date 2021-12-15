@@ -105,7 +105,6 @@ class Fullscreen {
 
   // Determine if fullscreen is enabled
   get enabled() {
-    console.log(this.player);
     return (
       (Fullscreen.native || this.player.config.fullscreen.fallback) &&
       this.player.config.fullscreen.enabled &&
@@ -141,6 +140,7 @@ class Fullscreen {
 
   onChange = () => {
     if (!this.enabled) {
+      console.log('not enabled');
       return;
     }
 
@@ -281,6 +281,7 @@ class Fullscreen {
   // Bail from fullscreen
   exit = () => {
     if (!this.enabled) {
+      console.log('not enabled exit');
       return;
     }
 
@@ -300,7 +301,9 @@ class Fullscreen {
 
   // Toggle state
   toggle = () => {
+    console.log('toggle');
     if (!this.active) {
+      console.log('not active, enter');
       this.enter();
     } else {
       this.exit();

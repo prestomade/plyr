@@ -7046,6 +7046,7 @@ typeof navigator === "object" && (function (global, factory) {
     constructor(player) {
       _defineProperty$1(this, "onChange", () => {
         if (!this.enabled) {
+          console.log('not enabled');
           return;
         } // Update toggle button
 
@@ -7176,6 +7177,7 @@ typeof navigator === "object" && (function (global, factory) {
 
       _defineProperty$1(this, "exit", () => {
         if (!this.enabled) {
+          console.log('not enabled exit');
           return;
         } // iOS native fullscreen
 
@@ -7194,7 +7196,10 @@ typeof navigator === "object" && (function (global, factory) {
       });
 
       _defineProperty$1(this, "toggle", () => {
+        console.log('toggle');
+
         if (!this.active) {
+          console.log('not active, enter');
           this.enter();
         } else {
           this.exit();
@@ -7274,7 +7279,6 @@ typeof navigator === "object" && (function (global, factory) {
 
 
     get enabled() {
-      console.log(this.player);
       return (Fullscreen.native || this.player.config.fullscreen.fallback) && this.player.config.fullscreen.enabled && this.player.supported.ui && this.player.isVideo;
     } // Get active state
 

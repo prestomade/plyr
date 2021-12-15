@@ -3757,6 +3757,7 @@ class Fullscreen {
   constructor(player) {
     _defineProperty$1(this, "onChange", () => {
       if (!this.enabled) {
+        console.log('not enabled');
         return;
       } // Update toggle button
 
@@ -3887,6 +3888,7 @@ class Fullscreen {
 
     _defineProperty$1(this, "exit", () => {
       if (!this.enabled) {
+        console.log('not enabled exit');
         return;
       } // iOS native fullscreen
 
@@ -3905,7 +3907,10 @@ class Fullscreen {
     });
 
     _defineProperty$1(this, "toggle", () => {
+      console.log('toggle');
+
       if (!this.active) {
+        console.log('not active, enter');
         this.enter();
       } else {
         this.exit();
@@ -3985,7 +3990,6 @@ class Fullscreen {
 
 
   get enabled() {
-    console.log(this.player);
     return (Fullscreen.native || this.player.config.fullscreen.fallback) && this.player.config.fullscreen.enabled && this.player.supported.ui && this.player.isVideo;
   } // Get active state
 
