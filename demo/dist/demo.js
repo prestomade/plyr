@@ -7217,11 +7217,11 @@ typeof navigator === "object" && (function (Sentry, Shr) {
         } else if (!Fullscreen.native || this.forceFallback) {
           this.toggleFallback(true);
         } else if (!this.prefix) {
-          this.target.requestFullscreen({
+          this.target.getRootNode().requestFullscreen({
             navigationUI: 'hide'
           });
         } else if (!is.empty(this.prefix)) {
-          this.target[`${this.prefix}Request${this.property}`]();
+          this.target.getRootNode()[`${this.prefix}Request${this.property}`]();
         }
       });
 
