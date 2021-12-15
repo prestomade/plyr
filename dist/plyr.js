@@ -4011,7 +4011,7 @@ typeof navigator === "object" && (function (global, factory) {
       }
 
       const element = !this.prefix ? this.target.getRootNode().host.fullscreenElement : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
-      console.log(element, this.target);
+      console.log(element, this.target, this.target.getRootNode().host);
       return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
     } // Get target element
 
