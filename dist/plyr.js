@@ -4010,10 +4010,7 @@ typeof navigator === "object" && (function (global, factory) {
         return hasClass(this.target, this.player.config.classNames.fullscreen.fallback);
       }
 
-      console.log(document.fullscreenElement);
-      const element = !this.prefix ? this.target.getRootNode().host.fullscreenElement : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
-      console.log(element, this.target, this.target.getRootNode().host);
-      return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
+      return document.fullscreenElement === this.target.getRootNode().host;
     } // Get target element
 
 
