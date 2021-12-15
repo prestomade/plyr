@@ -3871,22 +3871,23 @@ typeof navigator === "object" && (function (global, factory) {
           return;
         }
 
+        this.target = this.target.getRootNode().host || this.target;
         console.log('enter', this.target); // iOS native fullscreen doesn't need the request step
 
         if (browser.isIos && this.player.config.fullscreen.iosNative) {
           if (this.player.isVimeo) {
             this.player.embed.requestFullscreen();
           } else {
-            this.target.getRootNode().webkitEnterFullscreen();
+            this.target.webkitEnterFullscreen();
           }
         } else if (!Fullscreen.native || this.forceFallback) {
           this.toggleFallback(true);
         } else if (!this.prefix) {
-          this.target.getRootNode().requestFullscreen({
+          this.target.requestFullscreen({
             navigationUI: 'hide'
           });
         } else if (!is.empty(this.prefix)) {
-          this.target.getRootNode()[`${this.prefix}Request${this.property}`]();
+          this.target[`${this.prefix}Request${this.property}`]();
         }
       });
 
