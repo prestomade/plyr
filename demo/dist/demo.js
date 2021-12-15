@@ -7346,6 +7346,7 @@ typeof navigator === "object" && (function (Sentry, Shr) {
       }
 
       const element = !this.prefix ? this.target.getRootNode().fullscreenElement : this.target.getRootNode()[`${this.prefix}${this.property}Element`];
+      console.log(element, element.shadowRoot, this.target.getRootNode().host, this.target);
       return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
     } // Get target element
 
