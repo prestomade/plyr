@@ -125,8 +125,8 @@ class Fullscreen {
     }
 
     const element = !this.prefix
-      ? this.target.getRootNode().fullscreenElement
-      : this.target.getRootNode()[`${this.prefix}${this.property}Element`];
+      ? this.target.getRootNode().host.fullscreenElement
+      : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
 
     console.log(element, this.target);
 

@@ -7287,7 +7287,7 @@ class Fullscreen {
       return hasClass(this.target, this.player.config.classNames.fullscreen.fallback);
     }
 
-    const element = !this.prefix ? this.target.getRootNode().fullscreenElement : this.target.getRootNode()[`${this.prefix}${this.property}Element`];
+    const element = !this.prefix ? this.target.getRootNode().host.fullscreenElement : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
     console.log(element, this.target);
     return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
   } // Get target element
