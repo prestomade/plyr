@@ -128,7 +128,7 @@ class Fullscreen {
       ? this.target.getRootNode().fullscreenElement
       : this.target.getRootNode()[`${this.prefix}${this.property}Element`];
 
-    console.log(element, element.shadowRoot, this.target.getRootNode().host, this.target);
+    console.log(element, this.target);
 
     return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
   }
