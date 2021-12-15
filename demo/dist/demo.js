@@ -7109,12 +7109,9 @@ typeof navigator === "object" && (function (Sentry, Shr) {
         } // Always trigger events on the plyr / media element (not a fullscreen container) and let them bubble up
 
 
-        const target = this.target === this.player.media ? this.target : this.player.elements.container.getRootNode();
-        console.log({
-          target
-        }); // Trigger an event
+        const target = this.target === this.player.media ? this.target : this.player.elements.container; // Trigger an event
 
-        triggerEvent.call(this.player, target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
+        triggerEvent.call(this.player.getRootNode(), target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
       });
 
       _defineProperty$1(this, "toggleFallback", (toggle = false) => {
