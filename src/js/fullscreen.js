@@ -125,15 +125,6 @@ class Fullscreen {
     }
 
     return document.fullscreenElement === this.target.getRootNode().host;
-    console.log(document.fullscreenElement);
-
-    const element = !this.prefix
-      ? this.target.getRootNode().host.fullscreenElement
-      : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
-
-    console.log(element, this.target, this.target.getRootNode().host);
-
-    return element && element.shadowRoot ? element === this.target.getRootNode().host : element === this.target;
   }
 
   // Get target element
@@ -145,7 +136,6 @@ class Fullscreen {
 
   onChange = () => {
     if (!this.enabled) {
-      console.log('not enabled');
       return;
     }
 
@@ -157,8 +147,6 @@ class Fullscreen {
 
     // Always trigger events on the plyr / media element (not a fullscreen container) and let them bubble up
     const target = this.target === this.player.media ? this.target : this.player.elements.container.getRootNode();
-
-    console.log(this.active);
 
     // Trigger an event
     triggerEvent.call(this.player, target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
@@ -265,8 +253,6 @@ class Fullscreen {
       return;
     }
 
-    console.log('enter', this.target);
-
     // iOS native fullscreen doesn't need the request step
     if (browser.isIos && this.player.config.fullscreen.iosNative) {
       if (this.player.isVimeo) {
@@ -286,7 +272,6 @@ class Fullscreen {
   // Bail from fullscreen
   exit = () => {
     if (!this.enabled) {
-      console.log('not enabled exit');
       return;
     }
 
@@ -306,9 +291,7 @@ class Fullscreen {
 
   // Toggle state
   toggle = () => {
-    console.log('toggle');
     if (!this.active) {
-      console.log('not active, enter');
       this.enter();
     } else {
       this.exit();

@@ -7046,7 +7046,6 @@ typeof navigator === "object" && (function (global, factory) {
     constructor(player) {
       _defineProperty$1(this, "onChange", () => {
         if (!this.enabled) {
-          console.log('not enabled');
           return;
         } // Update toggle button
 
@@ -7058,8 +7057,7 @@ typeof navigator === "object" && (function (global, factory) {
         } // Always trigger events on the plyr / media element (not a fullscreen container) and let them bubble up
 
 
-        const target = this.target === this.player.media ? this.target : this.player.elements.container.getRootNode();
-        console.log(this.active); // Trigger an event
+        const target = this.target === this.player.media ? this.target : this.player.elements.container.getRootNode(); // Trigger an event
 
         triggerEvent.call(this.player, target, this.active ? 'enterfullscreen' : 'exitfullscreen', true);
       });
@@ -7154,9 +7152,8 @@ typeof navigator === "object" && (function (global, factory) {
       _defineProperty$1(this, "enter", () => {
         if (!this.enabled) {
           return;
-        }
+        } // iOS native fullscreen doesn't need the request step
 
-        console.log('enter', this.target); // iOS native fullscreen doesn't need the request step
 
         if (browser.isIos && this.player.config.fullscreen.iosNative) {
           if (this.player.isVimeo) {
@@ -7177,7 +7174,6 @@ typeof navigator === "object" && (function (global, factory) {
 
       _defineProperty$1(this, "exit", () => {
         if (!this.enabled) {
-          console.log('not enabled exit');
           return;
         } // iOS native fullscreen
 
@@ -7196,10 +7192,7 @@ typeof navigator === "object" && (function (global, factory) {
       });
 
       _defineProperty$1(this, "toggle", () => {
-        console.log('toggle');
-
         if (!this.active) {
-          console.log('not active, enter');
           this.enter();
         } else {
           this.exit();
