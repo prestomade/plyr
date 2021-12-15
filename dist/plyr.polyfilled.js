@@ -7274,6 +7274,7 @@ typeof navigator === "object" && (function (global, factory) {
 
 
     get enabled() {
+      console.log(this.player);
       return (Fullscreen.native || this.player.config.fullscreen.fallback) && this.player.config.fullscreen.enabled && this.player.supported.ui && this.player.isVideo;
     } // Get active state
 

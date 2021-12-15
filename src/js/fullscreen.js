@@ -105,6 +105,7 @@ class Fullscreen {
 
   // Determine if fullscreen is enabled
   get enabled() {
+    console.log(this.player);
     return (
       (Fullscreen.native || this.player.config.fullscreen.fallback) &&
       this.player.config.fullscreen.enabled &&
