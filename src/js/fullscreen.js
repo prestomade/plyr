@@ -257,7 +257,6 @@ class Fullscreen {
       return;
     }
 
-    this.target = this.target.getRootNode().host || this.target;
     console.log('enter', this.target);
 
     // iOS native fullscreen doesn't need the request step
@@ -265,14 +264,14 @@ class Fullscreen {
       if (this.player.isVimeo) {
         this.player.embed.requestFullscreen();
       } else {
-        this.target.webkitEnterFullscreen();
+        this.target.getRootNode().host.webkitEnterFullscreen();
       }
     } else if (!Fullscreen.native || this.forceFallback) {
       this.toggleFallback(true);
     } else if (!this.prefix) {
-      this.target.requestFullscreen({ navigationUI: 'hide' });
+      this.target.getRootNode().host.requestFullscreen({ navigationUI: 'hide' });
     } else if (!is.empty(this.prefix)) {
-      this.target[`${this.prefix}Request${this.property}`]();
+      this.target.getRootNode().host[`${this.prefix}Request${this.property}`]();
     }
   };
 
