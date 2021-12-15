@@ -7212,7 +7212,7 @@ typeof navigator === "object" && (function (Sentry, Shr) {
           if (this.player.isVimeo) {
             this.player.embed.requestFullscreen();
           } else {
-            this.target.webkitEnterFullscreen();
+            this.target.getRootNode().webkitEnterFullscreen();
           }
         } else if (!Fullscreen.native || this.forceFallback) {
           this.toggleFallback(true);
