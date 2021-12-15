@@ -124,6 +124,8 @@ class Fullscreen {
       return hasClass(this.target, this.player.config.classNames.fullscreen.fallback);
     }
 
+    console.log(document.fullscreenElement);
+
     const element = !this.prefix
       ? this.target.getRootNode().host.fullscreenElement
       : this.target.getRootNode().host[`${this.prefix}${this.property}Element`];
