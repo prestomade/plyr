@@ -343,15 +343,15 @@ const vimeo = {
     });
 
     // Get captions
-    player.embed.getTextTracks().then((tracks) => {
-      player.media.textTracks = tracks;
-      captions.setup.call(player);
-    });
+    // player.embed.getTextTracks().then((tracks) => {
+    //   player.media.textTracks = tracks;
+    //   captions.setup.call(player);
+    // });
 
-    player.embed.on('cuechange', ({ cues = [] }) => {
-      const strippedCues = cues.map((cue) => stripHTML(cue.text));
-      captions.updateCues.call(player, strippedCues);
-    });
+    // player.embed.on('cuechange', ({ cues = [] }) => {
+    //   const strippedCues = cues.map((cue) => stripHTML(cue.text));
+    //   captions.updateCues.call(player, strippedCues);
+    // });
 
     player.embed.on('loaded', () => {
       // Assure state and events are updated on autoplay
