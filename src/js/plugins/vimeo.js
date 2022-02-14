@@ -342,6 +342,7 @@ const vimeo = {
       triggerEvent.call(player, player.media, 'durationchange');
     });
 
+    // Commented this code to disable captions for vimeo videos due to the issue with double captions. 
     // Get captions
     // player.embed.getTextTracks().then((tracks) => {
     //   player.media.textTracks = tracks;
