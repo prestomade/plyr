@@ -4481,14 +4481,6 @@ function toCamelCase(input = '') {
   return string.charAt(0).toLowerCase() + string.slice(1);
 } // Remove HTML from a string
 
-function stripHTML(source) {
-  const fragment = document.createDocumentFragment();
-  const element = document.createElement('div');
-  fragment.appendChild(element);
-  element.innerHTML = source;
-  return fragment.firstChild.innerText;
-} // Like outerHTML, but also works for DocumentFragment
-
 function getHTML(element) {
   const wrapper = document.createElement('div');
   wrapper.appendChild(element);
@@ -8928,18 +8920,17 @@ const vimeo = {
     player.embed.getDuration().then(value => {
       player.media.duration = value;
       triggerEvent.call(player, player.media, 'durationchange');
-    }); // Get captions
+    }); // Commented this code to disable captions for vimeo videos due to the issue with double captions. 
+    // Get captions
+    // player.embed.getTextTracks().then((tracks) => {
+    //   player.media.textTracks = tracks;
+    //   captions.setup.call(player);
+    // });
+    // player.embed.on('cuechange', ({ cues = [] }) => {
+    //   const strippedCues = cues.map((cue) => stripHTML(cue.text));
+    //   captions.updateCues.call(player, strippedCues);
+    // });
 
-    player.embed.getTextTracks().then(tracks => {
-      player.media.textTracks = tracks;
-      captions.setup.call(player);
-    });
-    player.embed.on('cuechange', ({
-      cues = []
-    }) => {
-      const strippedCues = cues.map(cue => stripHTML(cue.text));
-      captions.updateCues.call(player, strippedCues);
-    });
     player.embed.on('loaded', () => {
       // Assure state and events are updated on autoplay
       player.embed.getPaused().then(paused => {
