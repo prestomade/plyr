@@ -1344,7 +1344,7 @@ function fetch(url, responseType = 'text') {
 
 // ==========================================================================
 
-function loadSprite(url, id) {
+function loadSprite(url, id, playContainer) {
   if (!is.string(url)) {
     return;
   }
@@ -1362,9 +1362,10 @@ function loadSprite(url, id) {
     if (hasId && exists()) {
       return;
     } // Inject the SVG to the body
+    // document.body.insertAdjacentElement('afterbegin', container);
 
 
-    document.body.insertAdjacentElement('afterbegin', container);
+    playContainer.appendChild(container);
   }; // Only load once if ID set
 
 
@@ -2789,7 +2790,7 @@ const controls = {
       const icon = controls.getIconUrl.call(this); // Only load external sprite using AJAX
 
       if (icon.cors) {
-        loadSprite(icon.url, 'sprite-plyr');
+        loadSprite(icon.url, 'sprite-plyr', this.elements.container);
       }
     } // Create a unique ID
 
@@ -6800,13 +6801,13 @@ class PreviewThumbnails {
           });
         } // VTT urls
         else {
-            // If string, convert into single-element list
-            const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
+          // If string, convert into single-element list
+          const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
 
-            const promises = urls.map(u => this.getThumbnail(u)); // Resolve
+          const promises = urls.map(u => this.getThumbnail(u)); // Resolve
 
-            Promise.all(promises).then(sortAndResolve);
-          }
+          Promise.all(promises).then(sortAndResolve);
+        }
       });
     });
 
