@@ -7,7 +7,7 @@ import fetch from './fetch';
 import is from './is';
 
 // Load an external SVG sprite
-export default function loadSprite(url, id) {
+export default function loadSprite(url, id, playContainer) {
   if (!is.string(url)) {
     return;
   }
@@ -27,7 +27,8 @@ export default function loadSprite(url, id) {
     }
 
     // Inject the SVG to the body
-    document.body.insertAdjacentElement('afterbegin', container);
+    // document.body.insertAdjacentElement('afterbegin', container);
+    playContainer.appendChild(container);
   };
 
   // Only load once if ID set
