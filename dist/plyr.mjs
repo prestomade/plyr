@@ -4031,6 +4031,13 @@ class Fullscreen {
       // Ignore double click in controls
       if (is.element(this.player.elements.controls) && this.player.elements.controls.contains(event.target)) {
         return;
+      } // Ignore double click on search bar.
+
+
+      const searchBar = this.player.elements.container.querySelector('presto-search-bar-ui');
+
+      if (is.element(searchBar) && searchBar.contains(event.target)) {
+        return;
       }
 
       this.player.listeners.proxy(event, this.toggle, 'fullscreen');
@@ -6920,13 +6927,13 @@ class PreviewThumbnails {
           });
         } // VTT urls
         else {
-            // If string, convert into single-element list
-            const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
+          // If string, convert into single-element list
+          const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
 
-            const promises = urls.map(u => this.getThumbnail(u)); // Resolve
+          const promises = urls.map(u => this.getThumbnail(u)); // Resolve
 
-            Promise.all(promises).then(sortAndResolve);
-          }
+          Promise.all(promises).then(sortAndResolve);
+        }
       });
     });
 
@@ -8755,4 +8762,4 @@ class Plyr {
 
 Plyr.defaults = cloneDeep(defaults);
 
-export default Plyr;
+export { Plyr as default };

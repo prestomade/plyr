@@ -2,7 +2,7 @@ typeof navigator === "object" && (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define('Plyr', factory) :
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.Plyr = factory());
-}(this, (function () { 'use strict';
+})(this, (function () { 'use strict';
 
   function _defineProperty$1(obj, key, value) {
     if (key in obj) {
@@ -4037,6 +4037,13 @@ typeof navigator === "object" && (function (global, factory) {
         // Ignore double click in controls
         if (is.element(this.player.elements.controls) && this.player.elements.controls.contains(event.target)) {
           return;
+        } // Ignore double click on search bar.
+
+
+        const searchBar = this.player.elements.container.querySelector('presto-search-bar-ui');
+
+        if (is.element(searchBar) && searchBar.contains(event.target)) {
+          return;
         }
 
         this.player.listeners.proxy(event, this.toggle, 'fullscreen');
@@ -6926,13 +6933,13 @@ typeof navigator === "object" && (function (global, factory) {
             });
           } // VTT urls
           else {
-              // If string, convert into single-element list
-              const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
+            // If string, convert into single-element list
+            const urls = is.string(src) ? [src] : src; // Loop through each src URL. Download and process the VTT file, storing the resulting data in this.thumbnails
 
-              const promises = urls.map(u => this.getThumbnail(u)); // Resolve
+            const promises = urls.map(u => this.getThumbnail(u)); // Resolve
 
-              Promise.all(promises).then(sortAndResolve);
-            }
+            Promise.all(promises).then(sortAndResolve);
+          }
         });
       });
 
@@ -8763,4 +8770,4 @@ typeof navigator === "object" && (function (global, factory) {
 
   return Plyr;
 
-})));
+}));
