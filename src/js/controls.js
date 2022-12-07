@@ -736,6 +736,9 @@ const controls = {
     // Append the point label to the tooltip
     if (point) {
       tipElement.insertAdjacentHTML('afterbegin', `${point.label}<br>`);
+      tipElement.classList.add('plyr__tooltip--label');
+    } else {
+      tipElement.classList.remove('plyr__tooltip--label');
     }
 
     // Set position
