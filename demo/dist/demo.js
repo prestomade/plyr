@@ -2641,6 +2641,9 @@ typeof navigator === "object" && (function (Sentry, Shr) {
 
       if (point) {
         tipElement.insertAdjacentHTML('afterbegin', `${point.label}<br>`);
+        tipElement.classList.add('plyr__tooltip--label');
+      } else {
+        tipElement.classList.remove('plyr__tooltip--label');
       } // Set position
 
 
