@@ -49,6 +49,12 @@ class Fullscreen {
         return;
       }
 
+      // Ignore double click on search bar.
+      const searchBar = this.player.elements.container.querySelector('presto-search-bar-ui');
+      if (is.element(searchBar) && searchBar.contains(event.target)) {
+        return;
+      }
+
       this.player.listeners.proxy(event, this.toggle, 'fullscreen');
     });
 
