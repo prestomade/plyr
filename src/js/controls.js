@@ -734,7 +734,7 @@ const controls = {
     const point = this.config.markers?.points?.find(({ time: t }) => t === Math.round(time));
 
     // Append the point label to the tooltip
-    if (point) {
+    if (point && point.label !== '') {
       tipElement.insertAdjacentHTML('afterbegin', `${point.label}<br>`);
       tipElement.classList.add('plyr__tooltip--label');
     } else {
