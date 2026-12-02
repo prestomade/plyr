@@ -2266,7 +2266,7 @@ const controls = {
     const flex = createElement('span');
 
     // We have to set as HTML incase of special characters
-    flex.innerHTML = title;
+    flex.innerHTML = (function(v){return v==null?"":(""+v).replace(/&(?!(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);)/gi,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")})(title);
     if (is.element(badge)) {
       flex.appendChild(badge);
     }
@@ -2596,7 +2596,7 @@ const controls = {
 
     // Update the label
     const label = this.elements.settings.buttons[setting].querySelector(`.${this.config.classNames.menu.value}`);
-    label.innerHTML = controls.getLabel.call(this, setting, value);
+    label.innerHTML = (function(v){return v==null?"":(""+v).replace(/&(?!(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);)/gi,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")})(controls.getLabel.call(this, setting, value));
 
     // Find the radio option and check it
     const target = list && list.querySelector(`[value="${value}"]`);
