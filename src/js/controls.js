@@ -29,7 +29,7 @@ import i18n from './utils/i18n';
 import is from './utils/is';
 import loadSprite from './utils/load-sprite';
 import { extend } from './utils/objects';
-import { getPercentage, replaceAll, toCamelCase, toTitleCase } from './utils/strings';
+import { escapeHTML, getPercentage, replaceAll, toCamelCase, toTitleCase } from './utils/strings';
 import { formatTime, getHours } from './utils/time';
 
 
@@ -473,8 +473,10 @@ const controls = {
 
     const flex = createElement('span');
 
-    // We have to set as HTML incase of special characters
-    flex.innerHTML = title;
+    // Render entity-encoded special characters, but escape the title first so a
+    // raw caption label (e.g. an attacker-controlled HLS rendition NAME) cannot
+    // inject markup through this innerHTML sink.
+    flex.innerHTML = escapeHTML(title);
 
     if (is.element(badge)) {
       flex.appendChild(badge);
@@ -862,7 +864,7 @@ const controls = {
 
     // Update the label
     const label = this.elements.settings.buttons[setting].querySelector(`.${this.config.classNames.menu.value}`);
-    label.innerHTML = controls.getLabel.call(this, setting, value);
+    label.innerHTML = escapeHTML(controls.getLabel.call(this, setting, value));
 
     // Find the radio option and check it
     const target = list && list.querySelector(`[value="${value}"]`);

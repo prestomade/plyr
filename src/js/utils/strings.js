@@ -9,6 +9,24 @@ export function generateId(prefix) {
   return `${prefix}-${Math.floor(Math.random() * 10000)}`;
 }
 
+// Escape a string for safe insertion into an innerHTML sink.
+// Menu labels (caption track labels, quality/speed names) are rendered with
+// innerHTML, and a caption label can come verbatim from an attacker-controlled
+// HLS manifest rendition NAME, so it must be neutralised before it is written.
+// A bare & is encoded only when it does not already begin an entity (WordPress
+// esc_html() with double_encode=false), so a value a caller already entity-
+// encoded (e.g. "Q&amp;A") is not double-encoded.
+export function escapeHTML(value) {
+  const string = value === null || value === undefined ? '' : String(value);
+
+  return string
+    .replace(/&(?!(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);)/gi, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 // Format string
 export function format(input, ...args) {
   if (is.empty(input)) return input;
